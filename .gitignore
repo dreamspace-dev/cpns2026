@@ -1,0 +1,32 @@
+# Backup lokal
+backup/
+
+# Cache & artefak Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+
+# File sementara & log
+*.tmp
+*.bak
+*.log
+tmp_*
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Rahasia, kredensial, dan environment lokal
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+Update/
+Update/
