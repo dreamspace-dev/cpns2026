@@ -89,10 +89,34 @@ h2{font:700 clamp(24px,3.6vw,38px)/1.1 var(--display);letter-spacing:-.025em;mar
 #map{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.grabbing{cursor:grabbing}
 .land{fill:var(--deep2);stroke:#2a7186;stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.pin{vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;cursor:pointer;fill:rgba(255,123,92,.5);stroke:var(--foam);stroke-width:1.2}
-.pin.w{fill:rgba(255,123,92,.1);stroke:var(--koral);stroke-width:1.6;stroke-dasharray:4 3}
-.pin:hover,.pin.sel{fill:var(--koral);stroke:var(--foam);stroke-width:2.2}
-.pin:focus-visible{outline:none;fill:var(--koral);stroke:var(--foam);stroke-width:3}
+.pin{--pc:var(--koral);vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;cursor:pointer;fill:color-mix(in srgb,var(--pc) 55%,transparent);stroke:var(--foam);stroke-width:1.2}
+.pin.w{fill:color-mix(in srgb,var(--pc) 12%,transparent);stroke:var(--pc);stroke-width:1.6;stroke-dasharray:4 3}
+.pin:hover,.pin.sel{fill:var(--pc);stroke:var(--foam);stroke-width:2.2}
+.pin.sel{filter:drop-shadow(0 0 7px var(--pc))}
+.pin:focus-visible{outline:none;fill:var(--pc);stroke:var(--foam);stroke-width:3}
+.mapmode{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;color:var(--mist)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--deep)}
+.seg button{font:600 12.5px/1 var(--body);padding:8px 14px;border:0;background:transparent;color:var(--mist);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--koral);color:var(--koral-ink)}
+.locpanel{position:absolute;z-index:4;top:14px;right:14px;bottom:14px;width:min(340px,calc(100% - 28px));display:none;flex-direction:column;background:rgba(4,28,38,.96);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -20px #000;overflow:hidden}
+.locpanel.open{display:flex}
+.lp-head{padding:16px 16px 12px;border-bottom:1px solid var(--line);position:relative}
+.lp-head h3{font:700 16px/1.25 var(--display);margin:0 40px 6px 0;letter-spacing:-.01em}
+.lp-head p{margin:0;font-size:13px;color:var(--mist)}
+.lp-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--deep);color:var(--foam);font-size:16px;cursor:pointer}
+.lp-close:hover{border-color:var(--koral)}
+.lp-split{display:flex;height:7px;border-radius:99px;overflow:hidden;margin:12px 0 0;background:var(--deep)}
+.lp-split i{display:block;height:100%}
+.lp-list{list-style:none;margin:0;padding:6px 8px;overflow:auto;flex:1}
+.lp-list li{line-height:1.35;display:grid;grid-template-columns:8px 1fr auto;gap:0 10px;align-items:start;padding:9px 8px;border-radius:10px}
+.lp-list li:hover{background:var(--deep)}
+.lp-list .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--pc,var(--koral))}
+.lp-list b{font-weight:600;font-size:14px;line-height:1.35;display:block}
+.lp-list small{color:var(--mist);font-size:12px;display:block;margin-top:2px}
+.lp-list .qq{font:600 13px/1.4 var(--mono);color:var(--foam)}
+.lp-foot{padding:12px;border-top:1px solid var(--line)}
+.lp-foot .btn{width:100%;justify-content:center;text-align:center}
+.maplegend i.k{border:0;background:var(--c)}
 .tip{position:absolute;display:none;pointer-events:none;z-index:3;background:var(--abyss);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.4;width:max-content;max-width:260px}
 .tip b{display:block;font-weight:700}
 .tip span{color:var(--mist)}
@@ -189,6 +213,9 @@ footer p{margin:0;max-width:70ch}
   .navlinks a{padding:14px 16px;font-size:16px}
   .hero{padding-bottom:90px}
   .big{gap:12px 28px}
+}
+@media (max-width:760px){
+  .locpanel{position:fixed;left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:62vh;z-index:20}
 }
 @media (max-width:480px){
   .wrap{padding:0 16px}
@@ -290,7 +317,8 @@ footer p{margin:0;max-width:70ch}
     <div class="wrap">
       <p class="eyebrow">Peta sebaran</p>
       <h2>Di mana saja formasinya?</h2>
-      <p class="lead">Besar lingkaran menunjukkan jumlah formasi di lokasi itu. Klik satu lingkaran atau satu nama kota untuk menyaring daftar di bawah.</p>
+      <p class="lead">Klik satu lingkaran atau nama kota untuk melihat formasi di lokasi itu. Warna menunjukkan kementerian yang paling banyak membuka formasi di sana.</p>
+      <div class="mapmode"><span>Ukuran lingkaran:</span><div class="seg" role="group" aria-label="Ukuran lingkaran"><button type="button" id="mm-f" aria-pressed="true">Jumlah formasi</button><button type="button" id="mm-q" aria-pressed="false">Jumlah kuota</button></div></div>
       <div class="mapbox" id="mapbox">
         <div class="mapscroll">
           <svg id="map" viewBox="0 0 1000 383" role="group" aria-label="Peta sebaran formasi di Indonesia">
@@ -305,10 +333,11 @@ footer p{margin:0;max-width:70ch}
           <button type="button" id="zreset" aria-label="Kembalikan ukuran peta">⟲</button>
         </div>
         <div class="tip" id="tip" role="status"></div>
+        <aside class="locpanel" id="locpanel" aria-label="Formasi di lokasi terpilih"></aside>
       </div>
       <p class="maphint">Geser peta untuk menggeser. Zoom dengan tombol + dan −, cubit dua jari di HP, atau Ctrl + scroll di komputer. Klik dua kali untuk memperbesar.</p>
       <div class="maplegend">
-        <span><i></i>Lokasi kantor atau kawasan</span>
+        <span id="mapkey"></span>
         <span><i class="ring"></i>Perkiraan tingkat wilayah</span>
         <span id="mapmiss"></span>
       </div>
@@ -412,7 +441,7 @@ footer p{margin:0;max-width:70ch}
   var ORDER = ['kehutanan','koperasi','hukum','kelautan'];
   document.documentElement.classList.add('js');
   var vb = {x:0,y:0,w:1000,h:383}, Z = 1, moved = false, ptr = {}, last = null, pinchD = 0, mapKeys = [];
-  var all = [], base = [], view = [], shown = PAGE, selK = '', selLoc = '', peta = null, mapCnt = {}, mapQ = {};
+  var all = [], base = [], view = [], shown = PAGE, selK = '', selLoc = '', peta = null, mapCnt = {}, mapQ = {}, mapDom = {}, openLoc = '', mapMode = 'f', flyRaf = 0;
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return n.toLocaleString('id-ID'); };
   var tot = function(r){ return r.a + r.l + r.d + r.p; };
@@ -494,33 +523,90 @@ footer p{margin:0;max-width:70ch}
   function renderMap(){
     var sec = $('peta');
     if (!peta){ sec.hidden = true; return; }
-    mapCnt = {}; mapQ = {};
-    var miss = 0;
+    mapCnt = {}; mapQ = {}; mapDom = {};
+    var miss = 0, kq = {};
     base.forEach(function(r){
       if (!r.x || !peta.locs[r.x]){ miss++; return; }
       mapCnt[r.x] = (mapCnt[r.x] || 0) + 1;
       mapQ[r.x] = (mapQ[r.x] || 0) + tot(r);
+      kq[r.x] = kq[r.x] || {}; kq[r.x][r.k] = (kq[r.x][r.k] || 0) + tot(r);
+    });
+    Object.keys(kq).forEach(function(x){
+      mapDom[x] = ORDER.reduce(function(b, k){ return (kq[x][k] || 0) > (kq[x][b] || 0) ? k : b; }, ORDER[0]);
     });
     var keys = Object.keys(mapCnt).sort(function(a,b){ return mapCnt[b] - mapCnt[a]; });
     mapKeys = keys;
     drawPins(true);
-    $('mapmiss').textContent = miss ? fmt(miss) + ' formasi belum punya titik karena lokasinya belum bisa dipastikan' : '';
+    var present = ORDER.filter(function(k){ return base.some(function(r){ return r.k === k && r.x && peta.locs[r.x]; }); });
+    $('mapkey').innerHTML = present.map(function(k){ return '<span style="margin-right:14px;white-space:nowrap"><i class="k" style="--c:var(--k-' + k + ')"></i>' + KEM[k].pendek + '</span>'; }).join('');
+    $('mapmiss').textContent = miss ? fmt(miss) + ' formasi belum punya titik karena lokasinya belum terverifikasi atau ditentukan kemudian' : '';
     $('toploc').innerHTML = keys.filter(function(k){ return peta.locs[k].t !== 'w'; }).slice(0, 8).map(function(k){
       return '<button type="button" data-k="' + k + '">' + esc(peta.locs[k].n.replace(' (termasuk kantor pusat)', '')) + '<span>' + mapCnt[k] + '</span></button>';
     }).join('');
+    if (openLoc && !mapCnt[openLoc]) openLoc = '';
+    renderPanel();
+  }
+
+  function pinRad(k, zf){
+    var v = mapMode === 'q' ? 4 + Math.sqrt(mapQ[k]) * 0.62 : 4 + Math.sqrt(mapCnt[k]) * 2.1;
+    return Math.max(2.6, Math.min(26, v) / zf);
+  }
+
+  function renderPanel(){
+    var p = $('locpanel');
+    if (!openLoc || !peta || !peta.locs[openLoc]){ p.classList.remove('open'); p.innerHTML = ''; return; }
+    var L = peta.locs[openLoc];
+    var rows = base.filter(function(r){ return r.x === openLoc; }).sort(function(a,b){ return tot(b) - tot(a); });
+    var kq = {}; rows.forEach(function(r){ kq[r.k] = (kq[r.k] || 0) + tot(r); });
+    var sum = rows.reduce(function(s,r){ return s + tot(r); }, 0);
+    var split = ORDER.filter(function(k){ return kq[k]; }).map(function(k){ return '<i style="width:' + (kq[k] / sum * 100).toFixed(1) + '%;background:var(--k-' + k + ')" title="' + KEM[k].pendek + ' ' + kq[k] + '"></i>'; }).join('');
+    p.innerHTML = '<div class="lp-head"><h3>' + esc(L.n.replace(' (termasuk kantor pusat)', '')) + '</h3>' +
+      '<p>' + rows.length + ' formasi · ' + fmt(sum) + ' kuota' + (L.t === 'w' ? ' · perkiraan tingkat wilayah' : '') + '</p>' +
+      '<div class="lp-split" aria-hidden="true">' + split + '</div>' +
+      '<button type="button" class="lp-close" id="lpclose" aria-label="Tutup panel">✕</button></div>' +
+      '<ul class="lp-list">' + rows.map(function(r){
+        return '<li style="--pc:var(--k-' + r.k + ')"><span class="dot"></span><div><b>' + esc(r.j) + '</b><small>' + KEM[r.k].pendek + ' · ' + esc(r.u) + '</small></div><span class="qq">' + tot(r) + '</span></li>';
+      }).join('') + '</ul>' +
+      '<div class="lp-foot"><button type="button" class="btn main" id="lpgo">Lihat sebagai kartu di daftar</button></div>';
+    p.classList.add('open');
+  }
+
+  function openPanel(k){
+    openLoc = k; renderPanel(); drawPins(false);
+    if (k) flyTo(k);
+  }
+
+  function flyTo(k){
+    var L = peta.locs[k], tz = Math.max(Z, L.t === 'w' ? 2 : 3.2);
+    var tw = peta.w / tz, th = tw * peta.h / peta.w;
+    var tx = L.x - tw / 2, ty = L.y - th / 2;
+    /* geser sedikit supaya titik tidak tertutup panel di sisi kanan */
+    if (window.innerWidth > 760) tx += tw * 0.16;
+    var fx = Math.min(peta.w - tw, Math.max(0, tx)), fy = Math.min(peta.h - th, Math.max(0, ty));
+    var sx = vb.x, sy = vb.y, sw = vb.w;
+    cancelAnimationFrame(flyRaf);
+    if (reduce){ vb = {x:fx, y:fy, w:tw, h:th}; clampVB(); setVB(); drawPins(false); return; }
+    var t0 = performance.now(), D = 650;
+    (function st(t){
+      var p = Math.max(0, Math.min(1, (t - t0) / D)), e = 1 - Math.pow(1 - p, 3);
+      vb.w = sw + (tw - sw) * e; vb.h = vb.w * peta.h / peta.w;
+      vb.x = sx + (fx - sx) * e; vb.y = sy + (fy - sy) * e;
+      clampVB(); setVB(); drawPins(false);
+      if (p < 1) flyRaf = requestAnimationFrame(st);
+    })(t0);
   }
 
   function drawPins(anim){
     if (!peta) return;
     var zf = Math.pow(Z, 0.7);
     $('pins').innerHTML = mapKeys.map(function(k, i){
-      var L = peta.locs[k], rad = Math.max(2.6, Math.min(26, 4 + Math.sqrt(mapCnt[k]) * 2.1) / zf);
-      return '<circle class="pin' + (L.t === 'w' ? ' w' : '') + (selLoc === k ? ' sel' : '') + (anim ? ' pop' : '') + '" style="--d:' + Math.min(i, 40) + '" data-k="' + k + '" cx="' + L.x + '" cy="' + L.y + '" r="' + rad.toFixed(1) + '" tabindex="0" role="button" aria-label="' + esc(L.n) + ', ' + mapCnt[k] + ' formasi"></circle>';
+      var L = peta.locs[k], rad = pinRad(k, zf);
+      return '<circle class="pin' + (L.t === 'w' ? ' w' : '') + ((selLoc === k || openLoc === k) ? ' sel' : '') + (anim ? ' pop' : '') + '" style="--d:' + Math.min(i, 40) + ';--pc:var(--k-' + mapDom[k] + ')" data-k="' + k + '" cx="' + L.x + '" cy="' + L.y + '" r="' + rad.toFixed(1) + '" tabindex="0" role="button" aria-label="' + esc(L.n) + ', ' + mapCnt[k] + ' formasi, ' + mapQ[k] + ' kuota"></circle>';
     }).join('');
     var top = mapKeys.filter(function(k){ return peta.locs[k].t !== 'w'; }).slice(0, 3);
     $('rings').innerHTML = top.map(function(k, i){
-      var L = peta.locs[k], rad = Math.max(2.6, Math.min(26, 4 + Math.sqrt(mapCnt[k]) * 2.1) / zf);
-      return '<circle class="ring r' + (i + 1) + '" cx="' + L.x + '" cy="' + L.y + '" r="' + rad.toFixed(1) + '"></circle>';
+      var L = peta.locs[k], rad = pinRad(k, zf);
+      return '<circle class="ring r' + (i + 1) + '" style="stroke:var(--k-' + mapDom[k] + ')" cx="' + L.x + '" cy="' + L.y + '" r="' + rad.toFixed(1) + '"></circle>';
     }).join('');
   }
 
@@ -548,7 +634,7 @@ footer p{margin:0;max-width:70ch}
     var m = $('map');
     $('zin').addEventListener('click', function(){ zoomAt(1.6, vb.x + vb.w / 2, vb.y + vb.h / 2); });
     $('zout').addEventListener('click', function(){ zoomAt(1 / 1.6, vb.x + vb.w / 2, vb.y + vb.h / 2); });
-    $('zreset').addEventListener('click', function(){ vb = {x:0,y:0,w:peta.w,h:peta.h}; clampVB(); setVB(); drawPins(false); });
+    $('zreset').addEventListener('click', function(){ cancelAnimationFrame(flyRaf); vb = {x:0,y:0,w:peta.w,h:peta.h}; clampVB(); setVB(); drawPins(false); });
     m.addEventListener('wheel', function(e){
       if (!(e.ctrlKey || e.metaKey)) return;
       e.preventDefault(); var p = svgPt(e.clientX, e.clientY); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, p.x, p.y);
@@ -649,7 +735,7 @@ footer p{margin:0;max-width:70ch}
       });
     });
     $('reset').addEventListener('click', function(){
-      $('q').value=''; $('fj').value=''; $('fi').value=''; $('fs').value='no'; selK=''; selLoc='';
+      $('q').value=''; $('fj').value=''; $('fi').value=''; $('fs').value='no'; selK=''; selLoc=''; openLoc='';
       ['tb','td','tp'].forEach(function(id){ $(id).setAttribute('aria-pressed','false'); });
       renderKem(); apply();
     });
@@ -668,14 +754,22 @@ footer p{margin:0;max-width:70ch}
         var r = c.getBoundingClientRect(); showTip(c.getAttribute('data-k'), r.right, r.top);
       });
       pins.addEventListener('focusout', function(){ tip.style.display = 'none'; });
-      pins.addEventListener('click', function(e){ if (moved){ moved = false; return; } var c = e.target.closest('.pin'); if (c) toggleLoc(c.getAttribute('data-k')); });
+      pins.addEventListener('click', function(e){ if (moved){ moved = false; return; } var c = e.target.closest('.pin'); if (c){ var kk = c.getAttribute('data-k'); openPanel(openLoc === kk ? '' : kk); } });
       setupZoom();
       pins.addEventListener('keydown', function(e){
         if (e.key !== 'Enter' && e.key !== ' ') return;
         var c = e.target.closest('.pin'); if (!c) return;
-        e.preventDefault(); toggleLoc(c.getAttribute('data-k'));
+        e.preventDefault(); var kk = c.getAttribute('data-k'); openPanel(openLoc === kk ? '' : kk);
       });
-      $('toploc').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) toggleLoc(b.getAttribute('data-k')); });
+      $('toploc').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) openPanel(b.getAttribute('data-k')); });
+      $('locpanel').addEventListener('click', function(e){
+        if (e.target.closest('#lpclose')){ openPanel(''); return; }
+        if (e.target.closest('#lpgo')){ var k = openLoc; if (selLoc !== k) toggleLoc(k); else document.getElementById('cari').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && openLoc) openPanel(''); });
+      ['f','q'].forEach(function(m){ $('mm-' + m).addEventListener('click', function(){
+        mapMode = m; $('mm-f').setAttribute('aria-pressed', m === 'f' ? 'true' : 'false'); $('mm-q').setAttribute('aria-pressed', m === 'q' ? 'true' : 'false'); drawPins(true);
+      }); });
       $('locchip').addEventListener('click', function(e){ if (e.target.closest('#clearloc')){ selLoc = ''; apply(); } });
     }
     $('kem').addEventListener('click', function(e){
