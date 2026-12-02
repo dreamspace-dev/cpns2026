@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>(function(){try{if(location.search.indexOf('sapa')>-1||!localStorage.getItem('sapa-v1'))document.documentElement.className+=' sapa-on';}catch(e){document.documentElement.className+=' sapa-on';}})();</script>
 <style>
 /* Arah: laut dalam. Hero gelap bersih dengan judul besar, lalu kartu formasi di atas dasar laut. Satu aksen koral, empat warna kecil hanya untuk jenis kuota. */
 :root{
@@ -130,6 +131,21 @@ h2{font:700 clamp(24px,3.6vw,38px)/1.1 var(--display);letter-spacing:-.025em;mar
 .toploc button span{color:var(--koral);font-family:var(--mono);margin-left:6px}
 .tg.loc{--c:var(--koral)}
 
+/* ---------- layar sambutan ---------- */
+.sapa{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto;background:rgba(3,20,28,.96)}
+html.sapa-on .sapa{display:flex}
+html.sapa-on{overflow:hidden}
+.sapa-card{width:min(440px,100%);margin:auto;background:var(--deep);border:1.5px solid var(--line);border-radius:16px;padding:26px 24px 22px}
+.sapa-card h2{font:700 20px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 12px}
+.sapa-card p{margin:0 0 10px;font-size:15.5px;line-height:1.65;color:var(--mist)}
+.sapa-card .ttd{color:var(--foam);margin:14px 0 18px}
+.sapa-card .btn{font-size:15px;padding:12px 20px}
+@media (prefers-reduced-motion:no-preference){
+  .sapa-card{animation:sapaIn .4s ease both}
+  @keyframes sapaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .sapa.keluar{animation:sapaOut .25s ease forwards}
+  @keyframes sapaOut{to{opacity:0}}
+}
 /* ---------- kementerian ---------- */
 .kem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .kcard{--k:var(--mist);text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--deep);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
@@ -280,6 +296,15 @@ footer p{margin:0;max-width:70ch}
 </style>
 </head>
 <body>
+<div class="sapa" id="sapa" role="dialog" aria-modal="true" aria-labelledby="sapa-t">
+  <div class="sapa-card">
+    <h2 id="sapa-t">Good luck, Kiki, Ojan, dan Memet</h2>
+    <p>Situs ini isinya formasi CPNS 2026 yang cocok untuk S-1 Perikanan, biar nyarinya nggak perlu buka PDF satu-satu. Semoga membantu.</p>
+    <p>Semoga lancar semuanya sampai diterima.</p>
+    <p class="ttd">Han</p>
+    <button type="button" class="btn main" id="sapa-ok">Masuk</button>
+  </div>
+</div>
 <div id="prog" aria-hidden="true"></div>
 <header class="hero" id="atas">
   <div class="blob b1"></div><div class="blob b2"></div>
@@ -432,6 +457,22 @@ footer p{margin:0;max-width:70ch}
 
 <script>
 (function(){
+  /* layar sambutan */
+  (function(){
+    var el = document.getElementById('sapa'), ok = document.getElementById('sapa-ok'), root = document.documentElement;
+    if (!el || !ok) return;
+    var tutup = function(){
+      if (!root.classList.contains('sapa-on')) return;
+      try { localStorage.setItem('sapa-v1', '1'); } catch(e){}
+      var done = function(){ root.classList.remove('sapa-on'); el.classList.remove('keluar'); };
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ done(); return; }
+      el.classList.add('keluar'); setTimeout(done, 250);
+    };
+    if (root.classList.contains('sapa-on')) setTimeout(function(){ ok.focus(); }, 50);
+    ok.addEventListener('click', tutup);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') tutup(); });
+  })();
+
   var PAGE = 24;
   var KEM = {
     kehutanan:{nama:'Kementerian Kehutanan', pendek:'Kemenhut'},
