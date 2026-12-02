@@ -867,5 +867,6 @@
 {"n": 0, "j": "Perencana Ahli Pertama", "i": "Sekretariat Jenderal", "u": "Pusat Kebijakan Strategis", "a": 1, "d": 0, "p": 0, "s": 0, "k": "kelautan", "l": 0, "ref": "Hal. 71", "g": "8.000.000 – 8.500.000", "x": "jakarta"},
 {"n": 0, "j": "Inspektur Mutu Hasil Perikanan Ahli Pertama", "i": "Badan Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan", "u": "", "a": 0, "d": 0, "p": 3, "s": 0, "k": "kelautan", "l": 0, "ref": "Hal. 87", "g": "8.000.000 – 8.500.000", "x": ""},
 {"n": 0, "j": "Penata Kelola Kelautan dan Perikanan", "i": "Ditjen Penataan Ruang Laut", "u": "Loka Penataan Ruang Laut Sorong", "a": 0, "d": 0, "p": 3, "s": 0, "k": "kelautan", "l": 0, "ref": "Hal. 88", "g": "7.600.000 – 7.800.000", "x": "sorong"},
-{"n": 0, "j": "Pengawas Perikanan Ahli Pertama", "i": "Ditjen Pengawasan Sumber Daya Kelautan dan Perikanan", "u": "Stasiun PSDKP Biak", "a": 0, "d": 0, "p": 1, "s": 0, "k": "kelautan", "l": 0, "ref": "Hal. 88", "g": "8.000.000 – 8.500.000", "x": "biak"}
+{"n": 0, "j": "Pengawas Perikanan Ahli Pertama", "i": "Ditjen Pengawasan Sumber Daya Kelautan dan Perikanan", "u": "Stasiun PSDKP Biak", "a": 0, "d": 0, "p": 1, "s": 0, "k": "kelautan", "l": 0, "ref": "Hal. 88", "g": "8.000.000 – 8.500.000", "x": "biak"},
+{"n": 0, "j": "Penelaah Teknis Intelijen", "i": "Deputi Bidang Intelijen Ekonomi", "u": "Direktorat Pertanian, Pertanahan dan Kelautan (Subdirektorat Kelautan dan Perikanan)", "a": 1, "d": 0, "p": 0, "s": 0, "k": "intelijen", "l": 0, "ref": "No. 89 (Hal. 17)", "x": ""}
 ]

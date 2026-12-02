@@ -11,6 +11,7 @@ REQUIRED_STR_FIELDS = ("k", "ref", "j", "i", "u", "x")
 NONEMPTY_STR_FIELDS = ("k", "ref", "j", "i")
 REQUIRED_INT_FIELDS = ("n", "a", "l", "d", "p", "s")
 ALL_REQUIRED_FIELDS = REQUIRED_STR_FIELDS + REQUIRED_INT_FIELDS
+ALLOWED_K = ("kehutanan", "koperasi", "hukum", "kelautan", "intelijen")
 
 
 def is_non_neg_int(val):
@@ -78,6 +79,12 @@ def validate(data_path: Path, peta_path: Path):
 
         if "g" in row and not isinstance(row["g"], str):
             errors.append(f"{row_label}: field opsional 'g' harus string")
+            bad_type = True
+
+        if isinstance(row["k"], str) and row["k"] not in ALLOWED_K:
+            errors.append(
+                f"{row_label}: nilai 'k' tidak dikenal ({row['k']!r}); harus salah satu dari {', '.join(ALLOWED_K)}"
+            )
             bad_type = True
 
         if bad_type:

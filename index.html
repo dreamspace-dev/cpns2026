@@ -40,6 +40,7 @@
   --k-koperasi:#ff7b5c;
   --k-hukum:#93b6ff;
   --k-kelautan:#f2c75c;
+  --k-intelijen:#e68ad8;
   --display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
   --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -130,7 +131,7 @@ h2{font:700 clamp(24px,3.6vw,38px)/1.1 var(--display);letter-spacing:-.025em;mar
 .tg.loc{--c:var(--koral)}
 
 /* ---------- kementerian ---------- */
-.kem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .kcard{--k:var(--mist);text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--deep);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
 .kcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--k)}
 .kcard:hover{border-color:var(--k);transform:translateY(-3px);box-shadow:0 14px 30px -16px var(--k)}
@@ -296,15 +297,15 @@ footer p{margin:0;max-width:70ch}
     <div class="hero-inner">
       <span class="pill"><b></b>CPNS 2026 · diperbarui 28 Nov 2026</span>
       <h1>Ijazah perikanan, <span>banyak pintu</span> terbuka.</h1>
-      <p class="sub">Semua formasi CPNS 2026 yang menerima lulusan <strong>S-1 Perikanan</strong>, dari beberapa kementerian, dikumpulkan di satu tempat dan bisa dicari per jabatan, unit, atau jenis kuota.</p>
+      <p class="sub">Semua formasi CPNS 2026 yang menerima lulusan <strong>S-1 Perikanan</strong>, dari beberapa kementerian dan lembaga, dikumpulkan di satu tempat dan bisa dicari per jabatan, unit, atau jenis kuota.</p>
       <div class="cta">
         <a class="btn main" href="#cari">Cari formasi sekarang</a>
-        <a class="btn" href="#kementerian">Lihat per kementerian</a>
+        <a class="btn" href="#kementerian">Lihat per instansi</a>
       </div>
       <div class="big" aria-live="polite">
         <div><b id="h-titik">–</b><span>titik penempatan</span></div>
         <div><b id="h-kuota">–</b><span>total kuota</span></div>
-        <div><b id="h-kem">–</b><span>kementerian</span></div>
+        <div><b id="h-kem">–</b><span>instansi</span></div>
       </div>
     </div>
   </div>
@@ -317,7 +318,7 @@ footer p{margin:0;max-width:70ch}
     <div class="wrap">
       <p class="eyebrow">Peta sebaran</p>
       <h2>Di mana saja formasinya?</h2>
-      <p class="lead">Klik satu lingkaran atau nama kota untuk melihat formasi di lokasi itu. Warna menunjukkan kementerian yang paling banyak membuka formasi di sana.</p>
+      <p class="lead">Klik satu lingkaran atau nama kota untuk melihat formasi di lokasi itu. Warna menunjukkan instansi yang paling banyak membuka formasi di sana.</p>
       <div class="mapmode"><span>Ukuran lingkaran:</span><div class="seg" role="group" aria-label="Ukuran lingkaran"><button type="button" id="mm-f" aria-pressed="true">Jumlah formasi</button><button type="button" id="mm-q" aria-pressed="false">Jumlah kuota</button></div></div>
       <div class="mapbox" id="mapbox">
         <div class="mapscroll">
@@ -349,7 +350,7 @@ footer p{margin:0;max-width:70ch}
   <section id="kementerian">
     <div class="wrap">
       <p class="eyebrow">Sumber formasi</p>
-      <h2>Pilih kementerian</h2>
+      <h2>Pilih kementerian atau lembaga</h2>
       <p class="lead">Klik satu kartu untuk menyaring daftar di bawah. Klik lagi untuk melihat semuanya.</p>
       <div class="kem" id="kem"></div>
     </div>
@@ -436,9 +437,10 @@ footer p{margin:0;max-width:70ch}
     kehutanan:{nama:'Kementerian Kehutanan', pendek:'Kemenhut'},
     koperasi:{nama:'Kementerian Koperasi', pendek:'Kemenkop'},
     hukum:{nama:'Kementerian Hukum', pendek:'Kemenkum'},
-    kelautan:{nama:'Kementerian Kelautan dan Perikanan', pendek:'KKP'}
+    kelautan:{nama:'Kementerian Kelautan dan Perikanan', pendek:'KKP'},
+    intelijen:{nama:'Badan Intelijen Negara', pendek:'BIN'}
   };
-  var ORDER = ['kehutanan','koperasi','hukum','kelautan'];
+  var ORDER = ['kehutanan','koperasi','hukum','kelautan','intelijen'];
   document.documentElement.classList.add('js');
   var vb = {x:0,y:0,w:1000,h:383}, Z = 1, moved = false, ptr = {}, last = null, pinchD = 0, mapKeys = [];
   var all = [], base = [], view = [], shown = PAGE, selK = '', selLoc = '', peta = null, mapCnt = {}, mapQ = {}, mapDom = {}, openLoc = '', mapMode = 'f', flyRaf = 0;
@@ -483,7 +485,7 @@ footer p{margin:0;max-width:70ch}
 
   function renderKem(){
     var allSum = all.reduce(function(s,r){ return s + tot(r); }, 0);
-    var h = '<button type="button" class="kcard all" data-k="" aria-pressed="' + (selK===''?'true':'false') + '"><small>Gabungan</small><h3>Semua kementerian</h3><div class="nums"><div><b>' + fmt(all.length) + '</b><span>formasi</span></div><div><b>' + fmt(allSum) + '</b><span>kuota</span></div></div></button>';
+    var h = '<button type="button" class="kcard all" data-k="" aria-pressed="' + (selK===''?'true':'false') + '"><small>Gabungan</small><h3>Semua instansi</h3><div class="nums"><div><b>' + fmt(all.length) + '</b><span>formasi</span></div><div><b>' + fmt(allSum) + '</b><span>kuota</span></div></div></button>';
     ORDER.forEach(function(k){
       var rows = all.filter(function(r){ return r.k === k; });
       if (!rows.length) return;
