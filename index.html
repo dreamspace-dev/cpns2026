@@ -42,6 +42,7 @@
   --k-hukum:#93b6ff;
   --k-kelautan:#f2c75c;
   --k-intelijen:#e68ad8;
+  --k-diktisaintek:#4fd6e6;
   --display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
   --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -166,6 +167,16 @@ html.sapa-on{overflow:hidden}
 .field input::placeholder{color:#6b979f}
 .field select option{background:var(--abyss);color:var(--foam)}
 .toggles{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.jenj{font:600 11px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;border-radius:999px;margin-left:8px}
+.jenj.s1{border:1.5px solid var(--line);color:var(--mist)}
+.jenj.s2{background:#b69bff;color:#1b1233;border:1.5px solid #b69bff}
+.ctop .lft{display:flex;align-items:center}
+.qual{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--mist)}
+.qual b{color:var(--foam);font-weight:600}
+.s2n{display:block;margin-top:6px;font:500 11.5px/1.3 var(--body);color:#b69bff;font-style:normal}
+.s2note{margin:14px 0 0;font-size:13.5px;color:var(--mist)}
+.s2note b{color:#b69bff;font-weight:600}
+.minlab{font:500 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mist);margin-right:2px}
 .linkbtn{font:600 13px/1.4 var(--body);color:var(--koral);background:none;border:0;padding:0 0 0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .linkbtn:hover{color:#ff9378}
 .tg{font:600 13px/1 var(--body);padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mist);cursor:pointer}
@@ -334,6 +345,7 @@ footer p{margin:0;max-width:70ch}
         <div><b id="h-kuota">–</b><span>total kuota</span></div>
         <div><b id="h-kem">–</b><span>instansi</span></div>
       </div>
+      <p class="s2note" id="s2note" hidden></p>
     </div>
   </div>
   <svg class="wave w2" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,52 C240,8 430,84 700,46 C980,10 1160,72 1440,38 L1440,90 L0,90 Z" fill="#0d4153" fill-opacity=".55"/></svg>
@@ -411,6 +423,12 @@ footer p{margin:0;max-width:70ch}
           </select>
         </div>
         <div class="toggles">
+          <span class="minlab" id="jjlab">Jenjang</span>
+          <div class="seg" id="jj" role="group" aria-labelledby="jjlab">
+            <button type="button" data-j="" aria-pressed="true">Semua</button>
+            <button type="button" data-j="S1" aria-pressed="false">S-1</button>
+            <button type="button" data-j="S2" aria-pressed="false">S-2</button>
+          </div>
           <button type="button" class="tg best" id="tb" aria-pressed="false">Ada kuota lulusan terbaik</button>
           <button type="button" class="tg dis" id="td" aria-pressed="false">Ada kuota disabilitas</button>
           <button type="button" class="tg pap" id="tp" aria-pressed="false">Ada kuota putra/i Papua</button>
@@ -451,7 +469,7 @@ footer p{margin:0;max-width:70ch}
 <footer>
   <div class="wrap">
     <div>
-      <p><strong>Sumber data:</strong> direkap dari lampiran pengumuman resmi <a href="https://www.kehutanan.go.id" target="_blank" rel="noopener">Kementerian Kehutanan</a> (Rincian Kebutuhan CPNS 2026), <a href="https://kop.go.id" target="_blank" rel="noopener">Kementerian Koperasi</a> (No. 12/Pum/SM.KOP/2026), <a href="https://www.kemenkum.go.id" target="_blank" rel="noopener">Kementerian Hukum</a> (No. SEK.2-KP.02.01-326), dan <a href="https://kkp.go.id" target="_blank" rel="noopener">Kementerian Kelautan dan Perikanan</a>. Rekapan manual bisa salah ketik atau tertinggal — <strong>cek ulang ke pengumuman resmi dan portal <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">SSCASN BKN</a> sebelum mendaftar.</strong></p>
+      <p><strong>Sumber data:</strong> direkap dari lampiran pengumuman resmi <a href="https://www.kehutanan.go.id" target="_blank" rel="noopener">Kementerian Kehutanan</a> (Rincian Kebutuhan CPNS 2026), <a href="https://kop.go.id" target="_blank" rel="noopener">Kementerian Koperasi</a> (No. 12/Pum/SM.KOP/2026), <a href="https://www.kemenkum.go.id" target="_blank" rel="noopener">Kementerian Hukum</a> (No. SEK.2-KP.02.01-326), <a href="https://kkp.go.id" target="_blank" rel="noopener">Kementerian Kelautan dan Perikanan</a>, <a href="https://osdm.kemdiktisaintek.go.id/pengadaan" target="_blank" rel="noopener">Kemdiktisaintek</a> (Pengumuman Nomor 4471/DST/A3/KP.01.00/2026, osdm.kemdiktisaintek.go.id/pengadaan), dan BIN untuk kualifikasi S-1 Perikanan (formasi S-2 dari Kemdiktisaintek ditandai terpisah). Rekapan manual bisa salah ketik atau tertinggal — <strong>cek ulang ke pengumuman resmi dan portal <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">SSCASN BKN</a> sebelum mendaftar.</strong></p>
       <p style="margin-top:8px">Catatan: <strong>Situs ini tidak resmi dan bukan milik instansi pemerintah mana pun.</strong></p>
     </div>
     <p>Mina Formasi CPNS · Data diperbarui: <span id="foot-updated">memuat…</span></p>
@@ -482,9 +500,10 @@ footer p{margin:0;max-width:70ch}
     koperasi:{nama:'Kementerian Koperasi', pendek:'Kemenkop'},
     hukum:{nama:'Kementerian Hukum', pendek:'Kemenkum'},
     kelautan:{nama:'Kementerian Kelautan dan Perikanan', pendek:'KKP'},
+    diktisaintek:{nama:'Kementerian Pendidikan Tinggi, Sains, dan Teknologi', pendek:'Kemdiktisaintek'},
     intelijen:{nama:'Badan Intelijen Negara', pendek:'BIN'}
   };
-  var ORDER = ['kehutanan','koperasi','hukum','kelautan','intelijen'];
+  var ORDER = ['kehutanan','koperasi','hukum','kelautan','diktisaintek','intelijen'];
   document.documentElement.classList.add('js');
   var vb = {x:0,y:0,w:1000,h:383}, Z = 1, moved = false, ptr = {}, last = null, pinchD = 0, mapKeys = [];
   var all = [], base = [], view = [], shown = PAGE, selK = '', selLoc = '', peta = null, mapCnt = {}, mapQ = {}, mapDom = {}, openLoc = '', mapMode = 'f', flyRaf = 0;
@@ -520,21 +539,22 @@ footer p{margin:0;max-width:70ch}
 
   function card(r,i){
     return '<article class="card" style="--k:var(--k-' + r.k + ');--d:' + Math.min(i||0,10) + '">' +
-      '<div class="ctop"><span class="badge">' + KEM[r.k].pendek + '</span><span class="ref">' + esc(r.ref) + '</span></div>' +
+      '<div class="ctop"><span class="lft"><span class="badge">' + KEM[r.k].pendek + '</span>' + (r.v ? '<span class="jenj ' + (r.v === 'S2' ? 's2' : 's1') + '">' + (r.v === 'S2' ? 'S-2' : 'S-1') + '</span>' : '') + '</span><span class="ref">' + esc(r.ref) + '</span></div>' +
       '<h3>' + esc(r.j) + '</h3>' +
       '<p class="path">' + path(r) + '</p>' +
-      '' + (r.g ? '<p class="gaji">Rentang gaji Rp ' + esc(r.g) + '</p>' : '') + '<div class="cbot"><div class="chips">' + chips(r) + '</div><div class="q"><b>' + tot(r) + '</b><span>kuota</span></div></div>' +
+      (r.q ? '<p class="qual"><b>Kualifikasi:</b> ' + esc(r.q) + '</p>' : '') +
+      '' + (r.g ? '<p class="gaji">Rentang gaji Rp ' + esc(r.g) + '</p>' : '') + (r.o ? '<details class="opsi"><summary>Lihat ' + r.o.length + ' unit penempatan yang mungkin</summary><p>Daftar dari Lampiran II pengumuman resmi. Penempatan akhir ditentukan instansi, dan kuota per unit tidak dirinci di dokumen.</p><ul>' + r.o.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '') + '<div class="cbot"><div class="chips">' + chips(r) + '</div><div class="q"><b>' + tot(r) + '</b><span>kuota</span></div></div>' +
     '</article>';
   }
 
   function renderKem(){
     var allSum = all.reduce(function(s,r){ return s + tot(r); }, 0);
-    var h = '<button type="button" class="kcard all" data-k="" aria-pressed="' + (selK===''?'true':'false') + '"><small>Gabungan</small><h3>Semua instansi</h3><div class="nums"><div><b>' + fmt(all.length) + '</b><span>formasi</span></div><div><b>' + fmt(allSum) + '</b><span>kuota</span></div></div></button>';
+    var h = '<button type="button" class="kcard all" data-k="" aria-pressed="' + (selK===''?'true':'false') + '"><small>Gabungan</small><h3>Semua instansi</h3><div class="nums"><div><b>' + fmt(all.length) + '</b><span>formasi</span></div><div><b>' + fmt(allSum) + '</b><span>kuota</span></div></div>' + (all.some(function(r){ return r.v === 'S2'; }) ? '<em class="s2n">termasuk ' + all.filter(function(r){ return r.v === 'S2'; }).length + ' formasi S-2</em>' : '') + '</button>';
     ORDER.forEach(function(k){
       var rows = all.filter(function(r){ return r.k === k; });
       if (!rows.length) return;
       var q = rows.reduce(function(s,r){ return s + tot(r); }, 0);
-      h += '<button type="button" class="kcard" data-k="' + k + '" style="--k:var(--k-' + k + ')" aria-pressed="' + (selK===k?'true':'false') + '"><small>' + KEM[k].pendek + '</small><h3>' + KEM[k].nama + '</h3><div class="nums"><div><b>' + fmt(rows.length) + '</b><span>formasi</span></div><div><b>' + fmt(q) + '</b><span>kuota</span></div></div></button>';
+      h += '<button type="button" class="kcard" data-k="' + k + '" style="--k:var(--k-' + k + ')" aria-pressed="' + (selK===k?'true':'false') + '"><small>' + KEM[k].pendek + '</small><h3>' + KEM[k].nama + '</h3><div class="nums"><div><b>' + fmt(rows.length) + '</b><span>formasi</span></div><div><b>' + fmt(q) + '</b><span>kuota</span></div></div>' + (rows.some(function(r){ return r.v === 'S2'; }) ? '<em class="s2n">termasuk ' + rows.filter(function(r){ return r.v === 'S2'; }).length + ' formasi S-2</em>' : '') + '</button>';
     });
     $('kem').innerHTML = h;
   }
@@ -546,6 +566,7 @@ footer p{margin:0;max-width:70ch}
         td = $('td').getAttribute('aria-pressed') === 'true',
         tp = $('tp').getAttribute('aria-pressed') === 'true',
         tn = $('tn').getAttribute('aria-pressed') === 'true';
+    var jj = (document.querySelector('#jj button[aria-pressed="true"]') || {getAttribute:function(){return '';}}).getAttribute('data-j');
     base = all.filter(function(r){
       if (selK && r.k !== selK) return false;
       if (fj && r.j !== fj) return false;
@@ -554,6 +575,7 @@ footer p{margin:0;max-width:70ch}
       if (td && !r.d) return false;
       if (tp && !r.p) return false;
       if (tn && r.x && peta && peta.locs[r.x]) return false;
+      if (jj && (r.v || 'S1') !== jj) return false;
       if (q && r.hay.indexOf(q) === -1) return false;
       return true;
     });
@@ -614,7 +636,7 @@ footer p{margin:0;max-width:70ch}
       '<div class="lp-split" aria-hidden="true">' + split + '</div>' +
       '<button type="button" class="lp-close" id="lpclose" aria-label="Tutup panel">✕</button></div>' +
       '<ul class="lp-list">' + rows.map(function(r){
-        return '<li style="--pc:var(--k-' + r.k + ')"><span class="dot"></span><div><b>' + esc(r.j) + '</b><small>' + KEM[r.k].pendek + ' · ' + esc(r.u) + '</small></div><span class="qq">' + tot(r) + '</span></li>';
+        return '<li style="--pc:var(--k-' + r.k + ')"><span class="dot"></span><div><b>' + esc(r.j) + '</b><small>' + KEM[r.k].pendek + (r.v === 'S2' ? ' · <strong style="color:#b69bff">S-2</strong>' : '') + ' · ' + esc(r.u) + '</small></div><span class="qq">' + tot(r) + '</span></li>';
       }).join('') + '</ul>' +
       '<div class="lp-foot"><button type="button" class="btn main" id="lpgo">Lihat sebagai kartu di daftar</button></div>';
     p.classList.add('open');
@@ -772,6 +794,8 @@ footer p{margin:0;max-width:70ch}
     countUp($('h-titik'), all.length);
     countUp($('h-kuota'), kuota);
     countUp($('h-kem'), nk);
+    var n2 = all.filter(function(r){ return r.v === 'S2'; }), q2 = n2.reduce(function(s,r){ return s + tot(r); }, 0);
+    if (n2.length){ $('s2note').hidden = false; $('s2note').innerHTML = 'Angka di atas sudah termasuk <b>' + n2.length + ' formasi S-2</b> (' + q2 + ' kuota). Kalau kamu lulusan S-1, saring dengan filter <b>Jenjang</b> di daftar.'; }
     fillSelect($('fj'), 'Semua jabatan', all.map(function(r){ return r.j; }));
     fillSelect($('fi'), 'Semua unit utama', all.map(function(r){ return r.i; }));
     renderKem();
@@ -784,6 +808,11 @@ footer p{margin:0;max-width:70ch}
       apply();
       if (on) document.getElementById('cari').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
     });
+    $('jj').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#jj button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
     ['tb','td','tp','tn'].forEach(function(id){
       $(id).addEventListener('click', function(){
         this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
@@ -793,6 +822,7 @@ footer p{margin:0;max-width:70ch}
     $('reset').addEventListener('click', function(){
       $('q').value=''; $('fj').value=''; $('fi').value=''; $('fs').value='no'; selK=''; selLoc=''; openLoc='';
       ['tb','td','tp','tn'].forEach(function(id){ $(id).setAttribute('aria-pressed','false'); });
+      document.querySelectorAll('#jj button').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-j') === '' ? 'true' : 'false'); });
       renderKem(); apply();
     });
     $('morebtn').addEventListener('click', function(){ shown += PAGE; render(); });
