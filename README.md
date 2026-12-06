@@ -1,4 +1,4 @@
-# Mina Formasi CPNS
+# CPNS Ikan 2026
 
 Situs satu halaman yang menampilkan formasi CPNS 2026 untuk lulusan S-1 Perikanan dari beberapa kementerian, lengkap dengan peta sebaran penempatan dan kabar CPNS terbaru.
 
